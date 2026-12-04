@@ -1,0 +1,220 @@
+:root {
+    --bg-color: #0f111a;
+    --card-bg: rgba(255, 255, 255, 0.04);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent-1: #ec4899; /* Рожевий */
+    --accent-2: #8b5cf6; /* Фіолетовий */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Фонове неонове світіння */
+.background-glow {
+    position: fixed;
+    top: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, rgba(236, 72, 153, 0.1) 45%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.container {
+    max-width: 900px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Базовий стиль карток */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 32px;
+    backdrop-filter: blur(12px);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+    border-color: rgba(236, 72, 153, 0.4);
+}
+
+/* Hero секція */
+.hero-card {
+    text-align: center;
+    padding: 48px 32px;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(139, 92, 246, 0.2);
+    color: #c4b5fd;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Сітка для інтересів */
+.grid-two {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.interest-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+}
+
+.interest-card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+.interest-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Секція навчання */
+.study-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.section-desc {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+}
+
+.study-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.study-item {
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.25s ease;
+}
+
+.study-item:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.07);
+    border-color: var(--accent-2);
+}
+
+.study-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.study-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #f472b6;
+    background: rgba(236, 72, 153, 0.15);
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+.arrow {
+    color: var(--text-muted);
+    font-weight: bold;
+    transition: transform 0.25s ease;
+}
+
+.study-item:hover .arrow {
+    transform: translate(3px, -3px);
+    color: var(--text-main);
+}
+
+.study-item h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+.study-item p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Футер */
+footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 12px;
+}
+
+/* Адаптивність для смартфонів та планшетів */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.1rem;
+    }
+
+    .grid-two,
+    .study-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 24px;
+    }
+}
